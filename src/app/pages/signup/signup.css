@@ -1,0 +1,187 @@
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.signup-page {
+	min-height: 100vh;
+	background: #fafafa;
+	color: #1a1a2e;
+}
+
+.signup-page__bar {
+	height: 0.5rem;
+	background: linear-gradient(90deg, #ff6b35, #e63946);
+}
+
+.signup-page__header {
+	max-width: 34rem;
+	margin: 0 auto;
+	padding: 1rem 1rem 0.25rem;
+	display: grid;
+	grid-template-columns: 2.5rem 1fr 2.5rem;
+	align-items: center;
+	gap: 0.5rem;
+	font-weight: 700;
+	color: #1f2937;
+}
+
+.signup-page__back,
+.signup-page__spacer {
+	display: grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+}
+
+.signup-page__back {
+	border-radius: 999px;
+	text-decoration: none;
+	font-size: 1.6rem;
+	color: #1f2937;
+	transition: background-color 180ms ease;
+}
+
+.signup-page__back:hover {
+	background: rgba(255, 107, 53, 0.08);
+}
+
+.signup-page__main {
+	max-width: 34rem;
+	margin: 0 auto;
+	padding: 1.25rem 1rem 2rem;
+	display: grid;
+	gap: 1rem;
+}
+
+.signup-hero {
+	animation: fadeIn 400ms ease both;
+}
+
+.animate-fade-in {
+	animation: fadeIn 400ms ease both;
+}
+
+.signup-hero h1 {
+	margin: 0 0 0.35rem;
+	font-size: clamp(1.7rem, 4vw, 2.25rem);
+	font-weight: 800;
+}
+
+.signup-hero p {
+	margin: 0;
+	color: #64748b;
+	line-height: 1.8;
+}
+
+.signup-hero a {
+	color: #ff6b35;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.account-list {
+	display: grid;
+	gap: 1rem;
+}
+
+.account-card {
+	display: grid;
+	grid-template-columns: 4rem 1fr;
+	gap: 1rem;
+	align-items: start;
+	text-decoration: none;
+	background: #fff;
+	border: 2px solid #e7ebf0;
+	border-radius: 1.5rem;
+	padding: 1rem;
+	box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+	transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.account-card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+}
+
+.account-card__icon {
+	width: 4rem;
+	height: 4rem;
+	border-radius: 1.25rem;
+	display: grid;
+	place-items: center;
+	font-size: 2rem;
+	background: #f8fafc;
+}
+
+.account-card__content h3 {
+	margin: 0 0 0.35rem;
+	font-size: 1.05rem;
+	font-weight: 800;
+}
+
+.account-card__content p {
+	margin: 0;
+	font-size: 0.92rem;
+	line-height: 1.7;
+	color: #64748b;
+}
+
+.account-card__features {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+	margin-top: 0.85rem;
+}
+
+.account-card__features span {
+	padding: 0.35rem 0.6rem;
+	border-radius: 999px;
+	font-size: 0.72rem;
+	font-weight: 700;
+	background: #f3f4f6;
+	color: #667085;
+}
+
+.account-card--customer .account-card__icon {
+	background: linear-gradient(135deg, #fff1e8, #fff7f1);
+	color: #e85d2b;
+}
+
+.account-card--vendor .account-card__icon {
+	background: linear-gradient(135deg, #ffeceb, #fff7f7);
+	color: #cf3030;
+}
+
+.signup-note {
+	background: #fff;
+	border: 1px solid #e7ebf0;
+	border-radius: 1.1rem;
+	padding: 1rem 1.1rem;
+	color: #64748b;
+	font-size: 0.92rem;
+	line-height: 1.8;
+}
+
+@media (max-width: 480px) {
+	.signup-page__main,
+	.signup-page__header {
+		padding-inline: 0.75rem;
+	}
+
+	.account-card {
+		grid-template-columns: 3.5rem 1fr;
+	}
+
+	.account-card__icon {
+		width: 3.5rem;
+		height: 3.5rem;
+	}
+}

@@ -1,0 +1,27 @@
+<div class="location-picker" dir="rtl">
+  <div class="location-picker__panel">
+    <div class="location-picker__header">
+      <h3>حدد موقع المطعم</h3>
+      <div class="location-picker__header-actions">
+        <button type="button" class="location-picker__locate-btn" (click)="locateMe()" [disabled]="isLocating">
+          @if (isLocating) { <span class="spinner spinner--sm"></span> } @else { 📍 }
+          <span>موقعي الحالي</span>
+        </button>
+        <button type="button" class="location-picker__close" (click)="cancel()">×</button>
+      </div>
+    </div>
+
+    <div class="location-picker__map" #mapContainer></div>
+
+    <div class="location-picker__footer">
+      <p class="location-picker__hint">اضغط على الخريطة أو اسحب العلامة لتحديد الموقع</p>
+      <p class="location-picker__coords">الإحداثيات: ({{ currentLat.toFixed(6) }}, {{ currentLng.toFixed(6) }})</p>
+      <p class="location-picker__radius">الدائرة البرتقالية تمثل نطاق التوصيل ({{ radiusKm }} كم)</p>
+
+      <div class="location-picker__actions">
+        <button type="button" class="location-picker__cancel" (click)="cancel()">إلغاء</button>
+        <button type="button" class="location-picker__confirm" (click)="confirm()">تأكيد الموقع</button>
+      </div>
+    </div>
+  </div>
+</div>

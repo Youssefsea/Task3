@@ -1,0 +1,18 @@
+<!-- sidebar.html -->
+<div class="hidden md:block w-16 flex-shrink-0">
+  <aside [class]="asideClass()" (mouseenter)="expanded = true" (mouseleave)="expanded = false">
+    @for (item of items; track item.href) {
+      <a [routerLink]="item.href" [class]="linkClass(isActive(item.href))">
+        <span class="flex-shrink-0">
+          <lucide-icon [img]="item.icon" class="w-[18px] h-[18px]"></lucide-icon>
+        </span>
+
+        <span [class]="labelClass()">{{ item.label }}</span>
+
+        @if (!expanded && isActive(item.href)) {
+          <span class="absolute right-1.5 w-1 h-1 rounded-full bg-[#E5A04D]"></span>
+        }
+      </a>
+    }
+  </aside>
+</div>

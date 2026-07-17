@@ -1,0 +1,171 @@
+<div class="min-h-screen bg-[#FAFAFA]" dir="rtl">
+
+  <!-- Hero -->
+  <section class="relative bg-gradient-to-br from-[#FF6B35] to-[#E63946] pt-14 pb-16 sm:pt-16 sm:pb-20 overflow-hidden">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <div class="absolute top-4 right-8 text-xl sm:text-2xl opacity-15">🍕</div>
+      <div class="absolute bottom-8 left-12 text-xl sm:text-2xl opacity-10">🍔</div>
+      <div class="absolute top-12 left-1/3 text-2xl opacity-10">🌮</div>
+      <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/5"></div>
+      <div class="absolute -bottom-20 -left-20 w-60 h-60 rounded-full bg-white/5"></div>
+    </div>
+
+    <div class="relative px-4 sm:px-6">
+      <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm rounded-full px-3 py-1.5 mb-3">
+        <span class="text-lg">👋</span>
+        <p class="text-xs text-white font-medium">أهلاً وسهلاً!</p>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white mb-2 leading-tight">
+        نفسك في إيه
+        <span class="block text-white/90">النهـاردة؟ 🍽️</span>
+      </h1>
+      <p class="text-sm text-white/70 mb-6">اكتشف ألذ الأكلات حواليك</p>
+
+      <!-- Search Bar -->
+      <div class="relative max-w-xl">
+        <svg class="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#6B7280]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          type="text"
+          placeholder="ابحث عن مطعم أو أكلة..."
+          [ngModel]="searchQuery()"
+          (ngModelChange)="onSearchInput($event)"
+          autocomplete="off"
+          class="w-full h-12 pr-12 pl-4 rounded-xl bg-white/95 backdrop-blur-sm text-base text-[#1A1A2E] placeholder:text-[#9CA3AF] border-0 outline-none shadow-lg focus:ring-2 focus:ring-white/30"
+          dir="rtl"
+        />
+        @if (searchQuery()) {
+          <button
+            (click)="onSearchInput('')"
+            class="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full hover:bg-gray-100/50"
+            aria-label="مسح البحث"
+          >
+            <svg class="w-4 h-4 text-[#6B7280]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        }
+      </div>
+    </div>
+
+    <svg class="absolute bottom-0 left-0 right-0 h-6" viewBox="0 0 1440 24" fill="none" preserveAspectRatio="none">
+      <path d="M0 24h1440V12c-120 8-240 12-360 12s-240-4-360-12c-120-8-240-12-360-12S120 4 0 12v12z" fill="#FAFAFA" />
+    </svg>
+  </section>
+
+  <!-- Location & Filter Chips -->
+  <div class="px-4 sm:px-5 pt-4 pb-2">
+    <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-2">
+      <button
+        (click)="handleGetLocation()"
+        [disabled]="isLocating()"
+        class="flex items-center gap-1.5 bg-white shadow-sm rounded-full px-3 py-2 text-xs font-medium text-[#1A1A2E] hover:shadow-md transition-all flex-shrink-0 border border-gray-100 disabled:opacity-60"
+      >
+        <div class="w-5 h-5 rounded-full bg-[#FF6B35]/10 flex items-center justify-center">
+          <svg class="w-3 h-3 text-[#FF6B35]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="3 11 22 2 13 21 11 13 3 11" />
+          </svg>
+        </div>
+        <span class="max-w-[70px] truncate">{{ isLocating() ? 'جاري التحديد...' : 'موقعي' }}</span>
+      </button>
+
+      @if (city()) {
+        <div class="flex items-center gap-1.5 bg-emerald-50 rounded-full px-3 py-2 text-xs font-medium text-emerald-700 flex-shrink-0 border border-emerald-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="truncate max-w-[100px]">{{ city() }}</span>
+        </div>
+      }
+
+      <div class="w-px h-6 bg-gray-200 flex-shrink-0"></div>
+
+      @for (chip of filterChips; track chip.label) {
+        <button
+          (click)="chip.onClick()"
+          [disabled]="chip.loading()"
+          [class]="cn(
+            'flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition-all flex-shrink-0 border disabled:opacity-60',
+            chip.active()
+              ? 'bg-[#FF6B35] text-white border-[#FF6B35] shadow-md shadow-orange-500/20'
+              : 'bg-white text-[#6B7280] border-gray-100 hover:border-gray-200 hover:shadow-sm'
+          )"
+        >
+          <span>{{ chip.label }}</span>
+        </button>
+      }
+
+      @if (activeFiltersCount() > 0) {
+        <button
+          (click)="clearAllFilters()"
+          class="flex items-center gap-1 rounded-full px-2.5 py-2 text-xs text-red-500 hover:bg-red-50 transition-all flex-shrink-0"
+        >
+          <span>مسح</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Restaurant Grid -->
+  <main class="px-4 sm:px-5 py-4 pb-28 sm:pb-10">
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold text-[#1A1A2E] flex items-center gap-1.5">
+          <span>📍</span>
+          {{ nearbyOnly() ? 'مطاعم قريبة منك' : 'جميع المطاعم' }}
+        </h2>
+        <p class="text-[11px] text-[#9CA3AF] mt-0.5">
+          {{ nearbyOnly() ? 'بناءً على موقعك الحالي' : (filteredRestaurants().length + ' مطعم') }}
+        </p>
+      </div>
+    </div>
+
+    @if (isLoading()) {
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        @for (i of [0,1,2,3,4,5]; track i) {
+          <app-restaurant-card-skeleton />
+        }
+      </div>
+    } @else if (loadError()) {
+      <app-empty-state
+        icon="⚠️"
+        title="تعذر تحميل المطاعم"
+        [description]="loadError()!"
+        actionLabel="إعادة المحاولة"
+        (action)="fetchAllRestaurants()"
+      />
+    } @else if (filteredRestaurants().length > 0) {
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4 sm:gap-5">
+        @for (restaurant of filteredRestaurants(); track restaurant.id) {
+          <app-restaurant-card
+            [restaurant]="restaurant"
+            [dishes]="restaurantDishes()[restaurant.id] || []"
+            [isNearby]="nearbyRestaurantIds().has(restaurant.id)"
+          />
+        }
+      </div>
+    } @else {
+      <app-empty-state
+        icon="🔍"
+        title="لا توجد مطاعم"
+        [description]="nearbyOnly()
+          ? 'لا توجد مطاعم قريبة حالياً. جرّب توسيع نطاق البحث.'
+          : (searchQuery() ? 'جرب كلمات بحث مختلفة' : 'لم نجد مطاعم بهذه الفلاتر')"
+        [actionLabel]="nearbyOnly() ? 'عرض كل المطاعم' : (activeFiltersCount() > 0 ? 'مسح الفلاتر' : undefined)"
+        (action)="nearbyOnly() ? nearbyOnly.set(false) : clearAllFilters()"
+      />
+    }
+
+    @if (isFetchingMore()) {
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+        @for (i of [0,1,2]; track i) {
+          <app-restaurant-card-skeleton />
+        }
+      </div>
+    }
+
+    <!-- Infinite scroll trigger -->
+    <div #infiniteScrollTrigger class="h-1"></div>
+  </main>
+
+</div>

@@ -1,0 +1,47 @@
+<div class="signup-page" dir="rtl">
+	<div class="signup-page__bar"></div>
+
+	<header class="signup-page__header">
+		<a routerLink="/" class="signup-page__back">‹</a>
+		<span>إنشاء حساب</span>
+		<div class="signup-page__spacer"></div>
+	</header>
+
+	<main class="signup-page__main">
+		<section class="signup-hero animate-fade-in">
+			<h1>مرحباً بك في أكلي 🍕</h1>
+			<p>
+				اختر نوع الحساب الذي يناسبك للمتابعة.
+				<a routerLink="/login">لديك حساب بالفعل؟</a>
+			</p>
+		</section>
+
+		<section class="account-list">
+			@for (account of accounts; track account.type) {
+				<a
+					class="account-card"
+					[routerLink]="account.type === 'customer' ? '/signup/customer' : '/signup/vendor'"
+					[class.account-card--customer]="account.type === 'customer'"
+					[class.account-card--vendor]="account.type === 'vendor'"
+				>
+					<div class="account-card__icon">{{ account.emoji }}</div>
+					<div class="account-card__content">
+						<h3>{{ account.title }}</h3>
+						<p>{{ account.description }}</p>
+						<div class="account-card__features">
+							@for (feature of account.features; track feature) {
+								<span>{{ feature }}</span>
+							}
+						</div>
+					</div>
+				</a>
+			}
+		</section>
+
+		<section class="signup-note">
+			<p>
+				اختر نوع الحساب، أكمل بياناتك، وابدأ في طلب أو استقبال الطلبات.
+			</p>
+		</section>
+	</main>
+</div>

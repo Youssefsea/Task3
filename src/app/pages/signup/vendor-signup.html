@@ -1,0 +1,185 @@
+<div class="vendor-signup" dir="rtl">
+  <div class="vendor-signup__bar"></div>
+
+  <header class="vendor-signup__header">
+    <button type="button" class="vendor-signup__back" (click)="previousStep()">‹</button>
+    <div class="vendor-signup__title">
+      <span>تسجيل مطعم</span>
+      <div class="vendor-signup__steps">
+        <span [class.vendor-signup__step--active]="step >= 1"></span>
+        <span [class.vendor-signup__step--active]="step >= 2"></span>
+        <span [class.vendor-signup__step--active]="step >= 3"></span>
+        <span [class.vendor-signup__step--active]="step >= 4"></span>
+      </div>
+    </div>
+    <div class="vendor-signup__spacer"></div>
+  </header>
+
+  <main class="vendor-signup__main">
+    <section class="vendor-hero">
+      <h1>{{ step === 4 ? 'التحقق من البريد' : 'إنشاء حساب مطعم' }}</h1>
+      <p>
+        {{ step === 1 ? 'أدخل البيانات الأساسية' : step === 2 ? 'أكمل الموقع والمنطقة' : step === 3 ? 'اضبط أوقات العمل والخدمات' : 'أدخل رمز التحقق المرسل' }}
+      </p>
+    </section>
+
+    <section class="vendor-card">
+      <form class="vendor-form" (ngSubmit)="step < 4 ? nextStep() : submit()">
+        @if (step === 1) {
+          <label class="field">
+            <span class="field__label">اسم المطعم</span>
+            <input class="field__input" name="name" [(ngModel)]="name" placeholder="مطعم الشرق" />
+            @if (errors.name) { <span class="field__error">{{ errors.name }}</span> }
+          </label>
+
+          <label class="field">
+            <span class="field__label">البريد الإلكتروني</span>
+            <input class="field__input" type="email" name="email" [(ngModel)]="email" placeholder="restaurant@email.com" />
+            @if (errors.email) { <span class="field__error">{{ errors.email }}</span> }
+          </label>
+
+          <label class="field">
+            <span class="field__label">رقم الهاتف</span>
+            <input class="field__input" type="tel" name="phone" [(ngModel)]="phone" placeholder="01012345678" />
+            @if (errors.phone) { <span class="field__error">{{ errors.phone }}</span> }
+          </label>
+
+          <label class="field">
+            <span class="field__label">كلمة المرور</span>
+            <div class="field__password-wrap">
+              <input
+                class="field__input"
+                [type]="showPassword ? 'text' : 'password'"
+                name="password"
+                [(ngModel)]="password"
+                placeholder="••••••••"
+              />
+              <button type="button" class="field__toggle-password" (click)="togglePassword()">
+                {{ showPassword ? '🙈' : '👁' }}
+              </button>
+            </div>
+            @if (errors.password) { <span class="field__error">{{ errors.password }}</span> }
+          </label>
+        }
+
+        @if (step === 2) {
+          <label class="field">
+            <span class="field__label">وصف مختصر</span>
+            <textarea class="field__textarea" name="description" [(ngModel)]="description" rows="3" placeholder="وصف مختصر عن المطعم"></textarea>
+          </label>
+
+          <div class="field">
+            <span class="field__label">الموقع</span>
+            <div class="location-actions">
+              <button type="button" class="location-actions__btn" (click)="handleGetCurrentLocation()" [disabled]="isLocating">
+                @if (isLocating) { <span class="spinner spinner--sm"></span> } @else { 📍 }
+                <span>تحديد موقعي الحالي</span>
+              </button>
+              <button type="button" class="location-actions__btn location-actions__btn--outline" (click)="showMap = true">
+                🗺️ <span>تحديد على الخريطة</span>
+              </button>
+            </div>
+            <input
+              class="field__input field__input--readonly"
+              disabled
+              [value]="locationName"
+              placeholder="العنوان التفصيلي (اسم الشارع، رقم المبنى...)"
+            />
+            @if (errors.location) { <span class="field__error">{{ errors.location }}</span> }
+          </div>
+
+          <label class="field">
+            <span class="field__label">اسم المنطقة</span>
+            <input class="field__input" name="areaName" [(ngModel)]="areaName" placeholder="المعادي، التجمع..." />
+            @if (errors.areaName) { <span class="field__error">{{ errors.areaName }}</span> }
+          </label>
+        }
+
+        @if (step === 3) {
+          <div class="switch-grid">
+            <label class="switch-row">
+              <input type="checkbox" name="canDeliver" [(ngModel)]="canDeliver" />
+              <span>يقبل التوصيل</span>
+            </label>
+            <label class="switch-row">
+              <input type="checkbox" name="canReserve" [(ngModel)]="canReserve" />
+              <span>يقبل الحجز</span>
+            </label>
+          </div>
+
+          <div class="coords-grid">
+            <label class="field">
+              <span class="field__label">وقت الفتح</span>
+              <input class="field__input" type="time" name="openTime" [(ngModel)]="openTime" />
+            </label>
+            <label class="field">
+              <span class="field__label">وقت الإغلاق</span>
+              <input class="field__input" type="time" name="closeTime" [(ngModel)]="closeTime" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field__label">نطاق التوصيل (كم)</span>
+            <input class="field__input" type="number" name="deliveryRadius" [(ngModel)]="deliveryRadius" />
+          </label>
+        }
+
+        @if (step === 4) {
+          <div class="otp-hero">
+            <div class="otp-hero__icon">📩</div>
+            <h2>التحقق من البريد</h2>
+            <p>تم إرسال رمز مكون من 6 أرقام إلى <strong>{{ email }}</strong></p>
+          </div>
+
+          <div class="otp-grid" dir="ltr">
+            @for (i of [0,1,2,3,4,5]; track i) {
+              <input
+                #otpInput
+                type="text"
+                inputmode="numeric"
+                maxlength="1"
+                class="otp-grid__box"
+                [value]="otp[i] || ''"
+                (input)="onOtpDigitChange(i, $any($event.target).value, otpInputs)"
+              />
+            }
+          </div>
+          @if (errors.otp) { <span class="field__error">{{ errors.otp }}</span> }
+
+          <p class="otp-resend">
+            لم يصلك الرمز؟
+            <button type="button" class="otp-resend__btn" [disabled]="isLoading" (click)="resendOtp()">إعادة الإرسال</button>
+          </p>
+        }
+
+        @if (errorMsg) {
+          <div class="vendor-card__error">{{ errorMsg }}</div>
+        }
+
+        @if (message) {
+          <div class="vendor-card__message">{{ message }}</div>
+        }
+
+        <div class="vendor-card__actions">
+          <button type="button" class="vendor-card__secondary" (click)="previousStep()">رجوع</button>
+          <button type="submit" class="vendor-card__primary" [disabled]="isLoading || (step === 4 && otp.length !== 6)">
+            @if (isLoading) { <span class="spinner"></span> }
+            <span>{{ step === 3 ? 'إرسال رمز التحقق' : step < 4 ? 'التالي' : 'إتمام التسجيل' }}</span>
+          </button>
+        </div>
+      </form>
+
+      <a routerLink="/login" class="vendor-card__link">لديك حساب بالفعل؟ سجّل دخول</a>
+    </section>
+  </main>
+
+  @if (showMap) {
+    <app-location-picker
+      [lat]="latitude"
+      [lng]="longitude"
+      [radiusKm]="deliveryRadius"
+      (locationChange)="onMapLocationChange($event)"
+      (close)="showMap = false"
+    />
+  }
+</div>

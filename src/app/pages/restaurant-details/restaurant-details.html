@@ -1,0 +1,89 @@
+<div class="min-h-screen bg-[#FAFAFA]" dir="rtl">
+
+  @if (isLoading()) {
+    <div class="p-4">
+      @for (i of [1,2,3,4]; track i) {
+        <app-dish-card-skeleton />
+      }
+    </div>
+  } @else if (error()) {
+    <app-empty-state
+      emoji="😕"
+      [title]="error()!"
+      description="جرب ترجع للصفحة الرئيسية وتدور تاني."
+    />
+    @if (isNotFound) {
+      <div class="flex justify-center">
+        <button
+          type="button"
+          (click)="goToNotFound()"
+          class="px-5 py-2.5 bg-[#E5A04D] text-white rounded-xl font-bold"
+        >
+          الرجوع للرئيسية
+        </button>
+      </div>
+    }
+  } @else if (restaurant()) {
+    <app-restaurant-header
+      [restaurant]="restaurant()"
+      [coverImage]="coverImage()"
+      (goBack)="goBack()"
+    />
+
+    <nav class="sticky top-0 bg-white z-10 flex overflow-x-auto p-4 gap-2 border-b border-[#F3F4F6]">
+      @for (cat of categories(); track cat) {
+        <button
+          type="button"
+          [class]="'whitespace-nowrap pb-2 px-1 border-b-2 transition-colors ' +
+            (activeCategory() === cat ? 'text-[#E5A04D] border-[#E5A04D] font-bold' : 'text-[#6B7280] border-transparent')"
+          (click)="selectCategory(cat)"
+        >
+          {{ cat }}
+        </button>
+      }
+    </nav>
+
+    <div class="p-4 pb-1">
+      <input
+        [ngModel]="searchQuery()"
+        (ngModelChange)="searchQuery.set($event)"
+        placeholder="ابحث..."
+        class="w-full p-3 rounded-xl border border-[#E5E7EB] focus:outline-none focus:border-[#E5A04D]"
+      />
+    </div>
+
+    <main class="p-4 pb-28">
+      @if (filteredDishes().length === 0) {
+        <app-empty-state
+          title="لا توجد أطباق مطابقة"
+          description="جرب تغيّر كلمة البحث أو اختار قسم تاني."
+        />
+      } @else {
+        @for (dish of filteredDishes(); track dish.id) {
+          <app-dish-card
+            [dish]="dish"
+            [cartQuantity]="cartQtyFor(dish.id)"
+            (addQty)="onDishAddQty($event)"
+            (cardClick)="openDishModal(dish)"
+          />
+        }
+      }
+    </main>
+
+    <app-dish-detail-modal
+      [dish]="selectedDish()"
+      [isOpen]="isModalOpen()"
+      [initialQty]="selectedDish() ? cartQtyFor(selectedDish().id) || 1 : 1"
+      (onClose)="closeDishModal()"
+      (onAdd)="onDishAddQty($event)"
+    />
+
+    @if (cartItemCount() > 0) {
+      <app-floating-cart-bar
+        [itemCount]="cartItemCount()"
+        [totalPrice]="cartTotal()"
+        (onViewCart)="goToCart()"
+      />
+    }
+  }
+</div>

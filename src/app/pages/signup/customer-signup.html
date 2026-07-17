@@ -1,0 +1,81 @@
+<div class="customer-signup" dir="rtl">
+	<div class="customer-signup__bar"></div>
+
+	<header class="customer-signup__header">
+		<button type="button" class="customer-signup__back" (click)="goBack()">‹</button>
+		<span>تسجيل زبون</span>
+		<div class="customer-signup__spacer"></div>
+	</header>
+
+	<main class="customer-signup__main">
+		<section class="customer-signup__hero">
+			<h1>إنشاء حساب زبون</h1>
+			<p>
+				{{ step === 1 ? 'أدخل بياناتك الأساسية للبدء' : 'أدخل رمز التحقق المرسل إلى بريدك' }}
+			</p>
+		</section>
+
+		<section class="customer-card">
+			<div class="customer-card__progress">
+				<span [class.customer-card__progress-step--active]="step === 1">1</span>
+				<span [class.customer-card__progress-step--active]="step === 2">2</span>
+			</div>
+
+			<form class="customer-form" (ngSubmit)="step === 1 ? sendOtp() : submit()">
+				@if (step === 1) {
+					<label class="field">
+						<span class="field__label">الاسم الكامل</span>
+						<input class="field__input" name="name" [(ngModel)]="name" placeholder="أحمد محمد" />
+						@if (errors.name) { <span class="field__error">{{ errors.name }}</span> }
+					</label>
+
+					<label class="field">
+						<span class="field__label">البريد الإلكتروني</span>
+						<input class="field__input" type="email" name="email" [(ngModel)]="email" placeholder="example@email.com" />
+						@if (errors.email) { <span class="field__error">{{ errors.email }}</span> }
+					</label>
+
+					<label class="field">
+						<span class="field__label">رقم الهاتف</span>
+						<input class="field__input" type="tel" name="phone" [(ngModel)]="phone" placeholder="01012345678" />
+						@if (errors.phone) { <span class="field__error">{{ errors.phone }}</span> }
+					</label>
+
+					<label class="field">
+						<span class="field__label">كلمة المرور</span>
+						<input class="field__input" type="password" name="password" [(ngModel)]="password" placeholder="••••••••" />
+						@if (errors.password) { <span class="field__error">{{ errors.password }}</span> }
+					</label>
+
+					@if (message) { <div class="customer-card__message">{{ message }}</div> }
+
+					<button class="customer-card__button" type="submit" [disabled]="isLoading">
+						@if (isLoading) { <span class="spinner"></span> }
+						<span>إرسال رمز التحقق</span>
+					</button>
+				} @else {
+					<div class="otp-hero">
+						<div class="otp-hero__icon">✉️</div>
+						<h2>التحقق من البريد</h2>
+						<p>تم إرسال رمز مكون من 6 أرقام إلى <strong>{{ email }}</strong></p>
+					</div>
+
+					<label class="field">
+						<span class="field__label">رمز التحقق</span>
+						<input class="field__input field__input--otp" name="otp" [(ngModel)]="otp" maxlength="6" inputmode="numeric" placeholder="123456" />
+						@if (errors.otp) { <span class="field__error">{{ errors.otp }}</span> }
+					</label>
+
+					@if (message) { <div class="customer-card__message">{{ message }}</div> }
+
+					<button class="customer-card__button" type="submit" [disabled]="isLoading || otp.length !== 6">
+						@if (isLoading) { <span class="spinner"></span> }
+						<span>تسجيل</span>
+					</button>
+				}
+			</form>
+
+			<a routerLink="/login" class="customer-card__link">لديك حساب بالفعل؟ سجّل دخول</a>
+		</section>
+	</main>
+</div>

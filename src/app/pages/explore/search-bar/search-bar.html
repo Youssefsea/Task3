@@ -1,0 +1,16 @@
+<!-- search-bar.html -->
+<div class="px-3 sm:px-4 md:px-5 py-2 sm:py-3 bg-white">
+  <div class="relative max-w-full sm:max-w-md md:max-w-lg mx-auto">
+    <lucide-icon
+      [img]="SearchIcon"
+      class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-4 sm:w-5 h-4 sm:h-5 text-[#9CA3AF]"
+    ></lucide-icon>
+    <input
+      type="text"
+      [ngModel]="searchQuery"
+      (ngModelChange)="searchQueryChange.emit($event)"
+      placeholder="ابحث عن مطعم..."
+      class="w-full h-10 sm:h-11 md:h-12 pr-10 sm:pr-12 pl-10 sm:pl-12 bg-[#F3F4F6] border-none rounded-full text-xs sm:text-sm placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#E5A04D] focus:bg-white transition-all"
+    />
+  </div>
+</div>

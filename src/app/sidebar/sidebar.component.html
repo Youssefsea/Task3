@@ -1,0 +1,50 @@
+<div class="hidden md:block w-16 flex-shrink-0">
+  <aside
+    class="fixed right-3 top-1/2 -translate-y-1/2 z-50
+           flex flex-col gap-1 p-2
+           bg-white/90 backdrop-blur-md
+           border border-gray-200/80
+           shadow-lg shadow-black/5
+           rounded-2xl transition-all duration-300 ease-in-out"
+    [class.w-50]="expanded()"
+    [class.w-12]="!expanded()"
+    (mouseenter)="expanded.set(true)"
+    (mouseleave)="expanded.set(false)"
+  >
+
+    <a
+      *ngFor="let item of items; trackBy: trackByHref"
+      [routerLink]="item.href"
+      class="relative flex items-center gap-2.5 rounded-xl transition-all duration-200 overflow-hidden py-2.5"
+      [class.px-3]="expanded()"
+      [class.px-2]="!expanded()"
+      [class.justify-center]="!expanded()"
+      [ngClass]="
+        isActive(item.href)
+          ? 'bg-[#FFF3E6] text-[#E5A04D]'
+          : 'text-gray-400 hover:bg-gray-50 hover:text-gray-600'
+      "
+    >
+      <lucide-icon
+        [img]="item.icon"
+        class="w-[18px] h-[18px] flex-shrink-0"
+      ></lucide-icon>
+
+      <span
+        class="text-[13px] font-medium whitespace-nowrap transition-all duration-200"
+        [class.opacity-100]="expanded()"
+        [class.max-w-[120px]]="expanded()"
+        [class.opacity-0]="!expanded()"
+        [class.max-w-0]="!expanded()"
+      >
+        {{ item.label }}
+      </span>
+
+      <span
+        *ngIf="!expanded() && isActive(item.href)"
+        class="absolute right-1.5 w-1 h-1 rounded-full bg-[#E5A04D]"
+      ></span>
+    </a>
+
+  </aside>
+</div>

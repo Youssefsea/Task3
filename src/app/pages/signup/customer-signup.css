@@ -1,0 +1,205 @@
+@keyframes pop {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.customer-signup {
+	min-height: 100vh;
+	background: #fafafa;
+	color: #1a1a2e;
+}
+
+.customer-signup__bar {
+	height: 0.5rem;
+	background: linear-gradient(90deg, #ff6b35, #e63946);
+}
+
+.customer-signup__header {
+	max-width: 32rem;
+	margin: 0 auto;
+	padding: 1rem 1rem 0;
+	display: grid;
+	grid-template-columns: 2.5rem 1fr 2.5rem;
+	align-items: center;
+	font-weight: 700;
+}
+
+.customer-signup__back,
+.customer-signup__spacer {
+	width: 2.5rem;
+	height: 2.5rem;
+	display: grid;
+	place-items: center;
+}
+
+.customer-signup__back {
+	border: 0;
+	background: transparent;
+	border-radius: 999px;
+	font-size: 1.75rem;
+	cursor: pointer;
+}
+
+.customer-signup__main {
+	max-width: 32rem;
+	margin: 0 auto;
+	padding: 1.25rem 1rem 2rem;
+	display: grid;
+	gap: 1rem;
+	animation: pop 380ms ease both;
+}
+
+.customer-signup__hero h1,
+.otp-hero h2 {
+	margin: 0 0 0.35rem;
+	font-weight: 800;
+}
+
+.customer-signup__hero p,
+.otp-hero p {
+	margin: 0;
+	color: #64748b;
+	line-height: 1.8;
+}
+
+.customer-card {
+	background: #fff;
+	border: 1px solid #e7ebf0;
+	border-radius: 1.5rem;
+	padding: 1.25rem;
+	box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+	display: grid;
+	gap: 1rem;
+}
+
+.customer-card__progress {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.customer-card__progress span {
+	width: 2rem;
+	height: 0.35rem;
+	border-radius: 999px;
+	background: #e5e7eb;
+	font-size: 0;
+}
+
+.customer-card__progress-step--active {
+	background: linear-gradient(90deg, #ff6b35, #e63946) !important;
+}
+
+.customer-form {
+	display: grid;
+	gap: 1rem;
+}
+
+.field {
+	display: grid;
+	gap: 0.45rem;
+}
+
+.field__label {
+	font-weight: 700;
+	font-size: 0.95rem;
+}
+
+.field__input {
+	width: 100%;
+	border: 1px solid #dbe2ea;
+	border-radius: 1rem;
+	padding: 0.95rem 1rem;
+	font: inherit;
+	background: #fff;
+	outline: none;
+}
+
+.field__input--otp {
+	letter-spacing: 0.25rem;
+	text-align: center;
+	font-size: 1.1rem;
+}
+
+.field__input:focus {
+	border-color: #ff6b35;
+	box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.12);
+}
+
+.field__error {
+	font-size: 0.82rem;
+	color: #d92d20;
+}
+
+.customer-card__message {
+	padding: 0.85rem 1rem;
+	background: #fff4ed;
+	color: #c2410c;
+	border-radius: 1rem;
+	font-size: 0.92rem;
+}
+
+.customer-card__button,
+.customer-card__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 3.2rem;
+	border-radius: 1rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.customer-card__button {
+	border: 0;
+	background: linear-gradient(90deg, #ff6b35, #e63946);
+	color: #fff;
+	cursor: pointer;
+}
+
+.customer-card__button:disabled {
+	opacity: 0.72;
+	cursor: not-allowed;
+}
+
+.customer-card__link {
+	border: 2px solid #eceff3;
+	color: #e85d2b;
+}
+
+.otp-hero {
+	text-align: center;
+	padding: 0.25rem 0 0.5rem;
+}
+
+.otp-hero__icon {
+	width: 4rem;
+	height: 4rem;
+	border-radius: 999px;
+	margin: 0 auto 0.75rem;
+	display: grid;
+	place-items: center;
+	background: #fff1e8;
+	font-size: 1.6rem;
+}
+
+.spinner {
+	width: 1rem;
+	height: 1rem;
+	border-radius: 999px;
+	border: 2px solid rgba(255, 255, 255, 0.55);
+	border-top-color: #fff;
+	animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}

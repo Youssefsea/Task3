@@ -1,0 +1,26 @@
+<!-- bottom-nav.html -->
+<nav
+  class="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white border-t border-gray-200"
+  style="padding-bottom: env(safe-area-inset-bottom, 0px)"
+>
+  <div class="px-2 py-1.5">
+    <div class="flex items-center justify-around max-w-lg mx-auto">
+      @for (item of navItems; track item.href) {
+        <a [routerLink]="item.href" [class]="linkClass(item)">
+          <div class="relative">
+            <lucide-icon [img]="item.icon" [class]="iconClass(item)" [strokeWidth]="isActive(item) ? 2.5 : 2"></lucide-icon>
+            @if (role === 'customer' && item.showBadge && cartCount > 0) {
+              <span class="absolute -top-1.5 -right-2 min-w-[16px] h-4 flex items-center justify-center bg-[#E5A04D] text-white text-[9px] font-bold rounded-full px-1">
+                {{ cartCount > 99 ? '99+' : cartCount }}
+              </span>
+            }
+          </div>
+          <span [class]="labelClass(item)">{{ item.label }}</span>
+          @if (isActive(item)) {
+            <div class="absolute -bottom-1 w-5 h-0.5 rounded-full bg-[#E5A04D]"></div>
+          }
+        </a>
+      }
+    </div>
+  </div>
+</nav>

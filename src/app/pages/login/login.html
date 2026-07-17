@@ -1,0 +1,84 @@
+<div class="login-page" dir="rtl">
+	<div class="login-page__bar"></div>
+
+	<main class="login-page__shell">
+		<div class="login-brand animate-fade-in">
+			<a routerLink="/" class="login-brand__link">
+				<span class="login-brand__name">أكلي</span>
+				<span class="login-brand__emoji">🍕</span>
+			</a>
+		</div>
+
+		<section class="login-card animate-slide-up">
+			<div class="login-card__tabs">
+				@for (role of roles; track role.key) {
+					<button
+						type="button"
+						class="login-card__tab"
+						[class.login-card__tab--active]="userType === role.key"
+						(click)="selectRole(role.key)"
+					>
+						<span class="login-card__tab-emoji">{{ role.emoji }}</span>
+						<span>{{ role.label }}</span>
+					</button>
+				}
+			</div>
+
+			<form class="login-card__form" (ngSubmit)="submit()">
+				<div class="login-card__header">
+					<h1>مرحباً بك</h1>
+					<p>سجّل دخولك لتكمل طلبك أو تدير مطعمك</p>
+				</div>
+
+				<label class="field">
+					<span class="field__label">البريد الإلكتروني</span>
+					<input
+						type="email"
+						name="email"
+						placeholder="example@email.com"
+						[(ngModel)]="email"
+						class="field__input"
+					/>
+					@if (errors.email) {
+						<span class="field__error">{{ errors.email }}</span>
+					}
+				</label>
+
+				<label class="field">
+					<span class="field__label">كلمة المرور</span>
+					<input
+						type="password"
+						name="password"
+						placeholder="••••••••"
+						[(ngModel)]="password"
+						class="field__input"
+					/>
+					@if (errors.password) {
+						<span class="field__error">{{ errors.password }}</span>
+					}
+				</label>
+
+				@if (message) {
+					<div class="login-card__message">{{ message }}</div>
+				}
+
+				<button class="login-card__button" type="submit" [disabled]="isLoading">
+					@if (isLoading) {
+						<span class="spinner"></span>
+					}
+					<span>تسجيل الدخول</span>
+				</button>
+
+				<div class="login-card__divider">
+					<span></span>
+					<p>أو</p>
+					<span></span>
+				</div>
+
+				<a routerLink="/signup" class="login-card__secondary-button">
+					إنشاء حساب جديد
+				</a>
+			</form>
+		</section>
+	</main>
+</div>
